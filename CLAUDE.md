@@ -2,15 +2,73 @@
 
 ## Project Overview
 
-**Todo-list-life** is a todo list application. This repository is in its initial state — no application code has been committed yet. This document establishes conventions and guidelines for AI assistants contributing to this project.
+**Todo-list-life** is a Jira-inspired project tracker. It supports multiple projects, a Kanban board with drag-and-drop, tickets with priority/type/assignee, inline editing, comments, and an activity log.
 
-## Repository State
+## Tech Stack
 
-- **Status:** Empty / greenfield project
-- **Remote:** `ericmperez/Todo-list-life` on GitHub
-- **No existing code, dependencies, or configuration files**
+- **Framework:** Next.js 14 (App Router) + React 18
+- **Language:** TypeScript (strict)
+- **Styling:** Tailwind CSS
+- **Database:** SQLite via Prisma
+- **Drag & drop:** @dnd-kit/core + @dnd-kit/sortable
 
-As the project grows, this file should be updated to reflect the actual tech stack, architecture, and workflows.
+## Setup
+
+```bash
+cp .env.example .env
+npm install              # also runs `prisma generate`
+npm run db:push          # create the SQLite schema
+npm run db:seed          # optional: load sample projects/tickets
+npm run dev              # http://localhost:3000
+```
+
+Other scripts:
+
+- `npm run build` — Prisma generate + Next.js production build
+- `npm run start` — start the production server
+- `npm run lint` — Next.js ESLint
+- `npm run db:seed` — reset and seed the local DB
+
+## Architecture
+
+```
+prisma/
+  schema.prisma        # Project, Ticket, Comment, Activity models
+  seed.ts              # Sample data
+src/
+  app/
+    layout.tsx         # Sidebar + main shell (server component, loads projects)
+    page.tsx           # Home: project list with counts and recent tickets
+    projects/[id]/     # Board page (server component, loads project + tickets)
+    api/
+      projects/        # GET/POST projects, GET/DELETE by id
+      tickets/         # POST ticket, GET/PATCH/DELETE by id
+      tickets/[id]/comments/  # POST comment
+      tickets/reorder/        # POST bulk status/order updates (used by DnD)
+  components/
+    Sidebar.tsx        # Project nav + inline "new project" form
+    Board.tsx          # Top-level board, owns ticket state + DnD logic
+    Column.tsx         # One Kanban column (droppable)
+    TicketCard.tsx     # Draggable card
+    TicketModal.tsx    # Detail modal: edit fields, comments, activity
+    NewTicketModal.tsx # Create-ticket form
+    Avatar.tsx, Badges.tsx
+  lib/
+    db.ts              # Prisma singleton (avoids hot-reload duplicates)
+    constants.ts       # STATUSES, PRIORITIES, TYPES + helpers
+  types.ts             # Shared client types
+```
+
+### Data model
+
+- **Project**: `key` (unique, like `WEB`), `name`, `color`.
+- **Ticket**: `number` (per-project sequence), `status`, `priority`, `type`, `assignee`, `order` (within column).
+- **Comment**: belongs to a ticket.
+- **Activity**: append-only log written by the API on create/update/comment/status_change.
+
+### Drag & drop
+
+`Board.tsx` keeps tickets in local state, computes optimistic moves on `onDragEnd`, then POSTs the affected status/order updates to `/api/tickets/reorder`. The API records `status_changed` activities for any tickets whose status changed.
 
 ## Development Guidelines
 
@@ -23,6 +81,14 @@ As the project grows, this file should be updated to reflect the actual tech sta
 - Only add comments where logic is not self-evident
 - Validate inputs at system boundaries (user input, external APIs), not for internal code
 
+### Conventions
+
+- Server components fetch via Prisma directly. Client components fetch via `fetch('/api/...')`.
+- API routes validate at the boundary and return `{ error }` with appropriate status codes.
+- Tailwind tokens for Jira-style colors live in `tailwind.config.ts` (`jira.*`, `priority.*`, `status.*`).
+- Keep the Prisma client singleton (`src/lib/db.ts`) — never instantiate `PrismaClient` directly elsewhere.
+- Activity entries are written by the API, not the client.
+
 ### Git Workflow
 
 - **Branch naming:** Feature branches should use descriptive names (e.g., `feature/add-task-filtering`)
@@ -32,7 +98,7 @@ As the project grows, this file should be updated to reflect the actual tech sta
 
 ### Code Quality
 
-- Run linting and tests before committing
+- Run `npm run build` (which type-checks) before committing
 - Fix lint/type errors introduced by your changes
 - Do not suppress warnings or errors without justification
 - Keep dependencies minimal — only add what is truly needed
@@ -44,38 +110,9 @@ As the project grows, this file should be updated to reflect the actual tech sta
 - Validate and sanitize all user input
 - Be aware of OWASP top 10 vulnerabilities (XSS, SQL injection, etc.)
 
-## Project Setup (To Be Defined)
+## Testing
 
-Once the tech stack is chosen and code is added, document the following here:
-
-- [ ] Language and framework
-- [ ] Package manager and dependency installation (`npm install`, `pip install`, etc.)
-- [ ] Development server command
-- [ ] Build command
-- [ ] Test command and framework
-- [ ] Linting and formatting commands
-- [ ] Environment variable configuration
-- [ ] Database setup (if applicable)
-
-## Architecture (To Be Defined)
-
-Once code is added, document:
-
-- [ ] Directory structure and purpose of each top-level folder
-- [ ] State management approach
-- [ ] Routing strategy
-- [ ] API layer and data fetching patterns
-- [ ] Component/module conventions
-- [ ] Naming conventions for files, functions, and variables
-
-## Testing (To Be Defined)
-
-Once a test framework is configured, document:
-
-- [ ] Test framework and runner
-- [ ] How to run tests (`npm test`, `pytest`, etc.)
-- [ ] Test file naming and location conventions
-- [ ] Coverage requirements or targets
+No test framework is configured yet. When adding one, document the command and conventions here.
 
 ## Updating This File
 
