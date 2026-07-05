@@ -6,11 +6,8 @@
 
 ## Repository State
 
-- **Status:** Empty / greenfield project
+- **Status:** Active — React todo app with optimization features
 - **Remote:** `ericmperez/Todo-list-life` on GitHub
-- **No existing code, dependencies, or configuration files**
-
-As the project grows, this file should be updated to reflect the actual tech stack, architecture, and workflows.
 
 ## Development Guidelines
 
@@ -44,38 +41,36 @@ As the project grows, this file should be updated to reflect the actual tech sta
 - Validate and sanitize all user input
 - Be aware of OWASP top 10 vulnerabilities (XSS, SQL injection, etc.)
 
-## Project Setup (To Be Defined)
+## Project Setup
 
-Once the tech stack is chosen and code is added, document the following here:
+- **Language and framework:** React 19 + TypeScript, Vite 8
+- **Package manager:** npm — run `npm install` to install dependencies
+- **Development server:** `npm run dev` (http://localhost:5173)
+- **Build:** `npm run build`
+- **Linting:** `npm run lint` (oxlint)
+- **Environment variables:** None required
+- **Database:** Browser localStorage (no backend)
 
-- [ ] Language and framework
-- [ ] Package manager and dependency installation (`npm install`, `pip install`, etc.)
-- [ ] Development server command
-- [ ] Build command
-- [ ] Test command and framework
-- [ ] Linting and formatting commands
-- [ ] Environment variable configuration
-- [ ] Database setup (if applicable)
+## Architecture
 
-## Architecture (To Be Defined)
+```
+src/
+├── components/     # UI components (TaskForm, TaskItem, matrix, insights, etc.)
+├── hooks/          # useTodos — state + localStorage persistence
+├── types.ts        # Shared TypeScript types and constants
+├── utils.ts        # Priority scoring, sorting, filtering helpers
+├── App.tsx         # Main layout and orchestration
+└── main.tsx        # Entry point
+```
 
-Once code is added, document:
+- **State management:** React hooks (`useTodos`) with localStorage sync
+- **Routing:** Single-page app, no router
+- **Data fetching:** None — all data is local
+- **Naming:** PascalCase components, camelCase functions/variables, kebab-case CSS vars
 
-- [ ] Directory structure and purpose of each top-level folder
-- [ ] State management approach
-- [ ] Routing strategy
-- [ ] API layer and data fetching patterns
-- [ ] Component/module conventions
-- [ ] Naming conventions for files, functions, and variables
+## Testing
 
-## Testing (To Be Defined)
-
-Once a test framework is configured, document:
-
-- [ ] Test framework and runner
-- [ ] How to run tests (`npm test`, `pytest`, etc.)
-- [ ] Test file naming and location conventions
-- [ ] Coverage requirements or targets
+No test framework configured yet.
 
 ## Updating This File
 
