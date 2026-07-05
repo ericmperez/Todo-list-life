@@ -5,15 +5,15 @@ interface Props {
   hint?: string
 }
 
-const LABELS = ['', 'Very Low', 'Low', 'Medium', 'High', 'Very High']
+const LABELS = ['', 'Very low', 'Low', 'Medium', 'High', 'Very high']
 
 export function ScoreSlider({ label, value, onChange, hint }: Props) {
   return (
-    <div>
-      <div className="mb-1.5 flex items-center justify-between">
-        <label className="text-sm font-medium text-[var(--color-text)]">{label}</label>
-        <span className="text-xs text-[var(--color-text-muted)]">
-          {value}/5 — {LABELS[value]}
+    <div className="rounded-xl border border-[var(--color-border)] bg-black/20 p-4">
+      <div className="mb-3 flex items-center justify-between">
+        <label className="text-sm font-semibold text-[var(--color-text)]">{label}</label>
+        <span className="rounded-md bg-white/5 px-2 py-0.5 text-xs font-medium text-[var(--color-text-secondary)]">
+          {LABELS[value]}
         </span>
       </div>
       <input
@@ -23,9 +23,13 @@ export function ScoreSlider({ label, value, onChange, hint }: Props) {
         step={1}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="w-full accent-[var(--color-accent)]"
+        className="score-slider"
       />
-      {hint && <p className="mt-1 text-xs text-[var(--color-text-muted)]">{hint}</p>}
+      <div className="mt-2 flex justify-between text-[10px] font-medium text-[var(--color-text-tertiary)]">
+        <span>1</span>
+        <span>5</span>
+      </div>
+      {hint && <p className="mt-2 text-xs leading-relaxed text-[var(--color-text-tertiary)]">{hint}</p>}
     </div>
   )
 }

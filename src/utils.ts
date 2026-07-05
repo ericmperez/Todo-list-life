@@ -19,6 +19,13 @@ export function getQuadrant(impact: number, effort: number): OptimizationQuadran
   return 'reconsider'
 }
 
+export const QUADRANT_ACCENT: Record<OptimizationQuadrant, string> = {
+  'quick-win': '#34d399',
+  'major-project': '#818cf8',
+  'fill-in': '#fbbf24',
+  reconsider: '#f87171',
+}
+
 export const QUADRANT_LABELS: Record<OptimizationQuadrant, string> = {
   'quick-win': 'Quick Win',
   'major-project': 'Major Project',

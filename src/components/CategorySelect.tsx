@@ -8,11 +8,7 @@ interface Props {
 
 export function CategorySelect({ value, onChange }: Props) {
   return (
-    <select
-      value={value}
-      onChange={(e) => onChange(e.target.value as TaskCategory)}
-      className="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-overlay)] px-3 py-2 text-sm text-[var(--color-text)] outline-none focus:border-[var(--color-accent)]"
-    >
+    <select value={value} onChange={(e) => onChange(e.target.value as TaskCategory)} className="input-field">
       {(Object.keys(CATEGORY_LABELS) as TaskCategory[]).map((cat) => (
         <option key={cat} value={cat}>
           {CATEGORY_LABELS[cat]}
@@ -26,8 +22,8 @@ export function CategoryBadge({ category }: { category: TaskCategory }) {
   const color = CATEGORY_COLORS[category]
   return (
     <span
-      className="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium"
-      style={{ backgroundColor: `${color}22`, color }}
+      className="inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide"
+      style={{ backgroundColor: `${color}14`, color, border: `1px solid ${color}28` }}
     >
       {CATEGORY_LABELS[category]}
     </span>

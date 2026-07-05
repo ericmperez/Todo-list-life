@@ -8,37 +8,48 @@ interface Props {
 
 export function Header({ projectName, taskCount, quickWins, activeCount, doneCount }: Props) {
   return (
-    <header className="mb-8">
-      <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-accent)]/20">
-          <svg className="h-5 w-5 text-[var(--color-accent)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-          </svg>
-        </div>
+    <header className="mb-10">
+      <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Optimize</h1>
-          <p className="text-sm text-[var(--color-text-muted)]">
-            Prioritize what matters for <span className="text-[var(--color-text)]">{projectName}</span>
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1 text-xs font-medium text-[var(--color-text-secondary)]">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.6)]" />
+            Project optimizer
+          </div>
+          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+            <span className="bg-gradient-to-r from-white to-zinc-400 bg-clip-text text-transparent">
+              Optimize
+            </span>
+          </h1>
+          <p className="mt-2 max-w-md text-[15px] leading-relaxed text-[var(--color-text-secondary)]">
+            Prioritize improvements for{' '}
+            <span className="font-medium text-[var(--color-text)]">{projectName}</span>
+            {' '}using impact and effort analysis.
           </p>
         </div>
-      </div>
 
-      {taskCount > 0 && (
-        <div className="mt-4 flex flex-wrap gap-4">
-          <Stat label="Active" value={activeCount} />
-          <Stat label="Quick wins" value={quickWins} accent />
-          <Stat label="Completed" value={doneCount} />
-        </div>
-      )}
+        {taskCount > 0 && (
+          <div className="flex gap-3">
+            <StatCard label="Active" value={activeCount} />
+            <StatCard label="Quick wins" value={quickWins} highlight />
+            <StatCard label="Done" value={doneCount} />
+          </div>
+        )}
+      </div>
     </header>
   )
 }
 
-function Stat({ label, value, accent }: { label: string; value: number; accent?: boolean }) {
+function StatCard({ label, value, highlight }: { label: string; value: number; highlight?: boolean }) {
   return (
-    <div className="flex items-baseline gap-1.5">
-      <span className={`text-2xl font-bold ${accent ? 'text-emerald-400' : ''}`}>{value}</span>
-      <span className="text-xs text-[var(--color-text-muted)]">{label}</span>
+    <div className="panel min-w-[88px] px-4 py-3 text-center">
+      <div
+        className={`text-2xl font-bold tabular-nums ${highlight ? 'text-emerald-400' : 'text-[var(--color-text)]'}`}
+      >
+        {value}
+      </div>
+      <div className="mt-0.5 text-[11px] font-medium uppercase tracking-wider text-[var(--color-text-tertiary)]">
+        {label}
+      </div>
     </div>
   )
 }

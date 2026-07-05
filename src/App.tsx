@@ -38,10 +38,8 @@ function App() {
   }, [tasks, statusFilter, categoryFilter, sortBy])
 
   return (
-    <div className="min-h-screen bg-[var(--color-surface)]">
-      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_top,_var(--color-accent)_0%,_transparent_50%)] opacity-[0.07]" />
-
-      <div className="relative mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <div className="app-bg min-h-screen">
+      <div className="relative mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14">
         <Header
           projectName={activeProject?.name ?? 'My Project'}
           taskCount={stats.total}
@@ -50,7 +48,7 @@ function App() {
           doneCount={stats.done}
         />
 
-        <div className="mb-6">
+        <div className="mb-8">
           <ProjectSelector
             projects={projects}
             activeProject={activeProject}
@@ -60,8 +58,8 @@ function App() {
           />
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-3">
-          <div className="space-y-4 lg:col-span-2">
+        <div className="grid gap-8 lg:grid-cols-[1fr_340px]">
+          <div className="space-y-5">
             <TaskForm onAdd={addTask} />
 
             {tasks.length > 0 && (
@@ -75,16 +73,20 @@ function App() {
               />
             )}
 
-            <div className="space-y-2">
+            <div className="space-y-3">
               {filteredTasks.length === 0 && tasks.length === 0 && (
-                <p className="py-8 text-center text-sm text-[var(--color-text-muted)]">
-                  No tasks yet. Add your first optimization above.
-                </p>
+                <div className="py-16 text-center">
+                  <p className="text-sm text-[var(--color-text-secondary)]">
+                    No tasks yet — add your first optimization above.
+                  </p>
+                </div>
               )}
               {filteredTasks.length === 0 && tasks.length > 0 && (
-                <p className="py-8 text-center text-sm text-[var(--color-text-muted)]">
-                  No tasks match your filters.
-                </p>
+                <div className="py-16 text-center">
+                  <p className="text-sm text-[var(--color-text-secondary)]">
+                    No tasks match your filters.
+                  </p>
+                </div>
               )}
               {filteredTasks.map((task) => (
                 <TaskItem
@@ -97,10 +99,10 @@ function App() {
             </div>
           </div>
 
-          <div className="space-y-4">
+          <aside className="space-y-5 lg:sticky lg:top-8 lg:self-start">
             <OptimizationInsights tasks={tasks} />
             {tasks.length > 0 && <ImpactEffortMatrix tasks={tasks} />}
-          </div>
+          </aside>
         </div>
       </div>
     </div>
